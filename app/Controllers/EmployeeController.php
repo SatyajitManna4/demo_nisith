@@ -72,4 +72,67 @@ class EmployeeController extends BaseController
         return "employee data deleted successfully!";
         return redirect()->to(site_url('home'))->with('success','employee data deleted successfully!');
     }
+    
+public function edit($id)
+{
+    $employeeModel = new EmployeeModel();
+
+   
+    $employee = $employeeModel->find($id);
+
+    if (!$employee) {
+        return redirect()->to(site_url('/'))
+            ->with('error', 'Employee not found');
+    }
+
+    
+    if ($this->request->getMethod() === 'POST') {
+
+        $rules = [
+            'name'         => 'required',
+            'email'        => "required|valid_email|is_unique[employees.email,id,{$id}]",
+            'phone'        => 'required|min_length[10]',
+            'designation'  => 'required',
+            'salary'       => 'required|numeric',
+            'access_level' => 'required|in_list[ADMIN,MANAGER,EMPLOYEE]',
+            'status'       => 'required|in_list[active,inactive]',
+        ];
+
+        if (!$this->validate($rules)) {
+            return view('edit_form', [
+                'employee'   => array_merge($employee, $this->request->getPost()),
+                'validation' => $this->validator
+            ]);
+        }
+
+        
+        $data = [
+            'name'         => $this->request->getPost('name'),
+            'email'        => $this->request->getPost('email'),
+            'phone'        => $this->request->getPost('phone'),
+            'designation'  => $this->request->getPost('designation'),
+            'salary'       => $this->request->getPost('salary'),
+            'access_level' => $this->request->getPost('access_level'),
+            'status'       => $this->request->getPost('status'),
+        ];
+
+       
+        if ($employeeModel->update($id, $data)) {
+
+            return redirect()->to(site_url('/'))
+                ->with('success', 'Employee updated successfully!');
+        }
+
+        
+        return redirect()->back()
+            ->withInput()
+            ->with('error', 'Unable to update employee!');
+    }
+
+    return view('edit_form', [
+        'employee' => $employee
+    ]);
 }
+
+
+}       

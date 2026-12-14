@@ -8,7 +8,7 @@
 <body>
 
 <form action="<?= site_url('store/')?>" method="post">
-    <?csrf_field()?>
+    <?= csrf_field()?>
 
     <label>Name:</label>
     <input type="text" name="name" id="" required>

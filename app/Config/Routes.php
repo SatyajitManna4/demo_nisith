@@ -11,4 +11,8 @@ $routes->get('/', 'EmployeeController::index');
 $routes->get('addEmployee/', 'EmployeeController::addEmployee');
 $routes->post('store/', 'EmployeeController::store');
 $routes->post('delete/(:num)', 'EmployeeController::delete/$1');
+$routes->post('edit/(:num)', 'EmployeeController::edit/$1');
+$routes->get('edit/(:num)', 'EmployeeController::edit/$1');
+
+
 
