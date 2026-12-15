@@ -11,16 +11,52 @@ class EmployeeController extends BaseController
     public function index()
     {
         //
+        // return view('signin');
+
+        // sesssion for login
+        if(!session()->get('logged_in')){
+            return redirect()->to('signin/');
+        }
+
         $employeeModel = new EmployeeModel();
 
         $employee = $employeeModel->orderBy('id', 'DESC')
                                 ->findAll();
         return view('home',['employees'=>$employee]);
     }
+
+    public function display(){
+
+         // sesssion for login
+        if(!session()->get('logged_in')){
+            return redirect()->to('signin/');
+        }
+
+        $employeeModel = new EmployeeModel();
+
+        $employee = $employeeModel->orderBy('id', 'DESC')
+                                ->findAll();
+        return view('home',['employees'=>$employee]);
+
+    }
+
+
+
     public function addEmployee(){
+         // sesssion for login
+        if(!session()->get('logged_in')){
+            return redirect()->to('signin/');
+        }
+
         return view('submission_form');
     }
     public function store(){
+
+         // sesssion for login
+        if(!session()->get('logged_in')){
+            return redirect()->to('signin/');
+        }
+
         $employeeModel = new EmployeeModel();
         // $data = [
         //     'name'=>'nisith khawas',
@@ -61,6 +97,14 @@ class EmployeeController extends BaseController
     }
 
     public function delete($id){
+
+         // sesssion for login
+        if(!session()->get('logged_in')){
+            return redirect()->to('signin/');
+        }
+
+
+
         $employeeModel = new EmployeeModel();
 
         $employee = $employeeModel->find($id);
@@ -73,8 +117,14 @@ class EmployeeController extends BaseController
         return redirect()->to(site_url('home'))->with('success','employee data deleted successfully!');
     }
     
-public function edit($id)
-{
+public function edit($id){
+
+     // sesssion for login
+        if(!session()->get('logged_in')){
+            return redirect()->to('signin/');
+        }
+
+        
     $employeeModel = new EmployeeModel();
 
    
@@ -133,6 +183,7 @@ public function edit($id)
         'employee' => $employee
     ]);
 }
+
 
 
 }       
