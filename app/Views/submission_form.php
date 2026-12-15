@@ -57,7 +57,7 @@ input[type=submit]:hover {
 
 
     <label>PHONE:</label>
-    <input type="text" name="phone" id=""  required>
+    <input type="text" name="phone" pattern="[0-9]{10}" id=""  required>
     <br><br>
 
     <label>DESIGNATION:</label>
