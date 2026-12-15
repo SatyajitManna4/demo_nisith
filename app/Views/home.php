@@ -8,10 +8,16 @@
 </head>
 <body>
     <div class="nav">
-    <p>EMPLOYEE RECORDS</p>
-    <a href="<?= site_url('addEmployee') ?>">ADD EMPLOYEE</a>
+    <div class="left">
+        EMPLOYEE RECORDS
+    </div>
+    <div class="right">
+        <a href="<?= site_url('addEmployee') ?>">ADD EMPLOYEE</a>
+        <a href="<?= site_url('logout') ?>">Logout</a>
+    </div>
 </div>
-
+<div class="table">
+    
 <table border="2" cellpadding="9px">
     <tr>
         <th>NAME</th>
@@ -51,5 +57,6 @@
     <?php endif; ?>
 </table>
 
+</div>
 </body>
 </html>
