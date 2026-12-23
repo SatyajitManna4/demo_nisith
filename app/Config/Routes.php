@@ -22,6 +22,9 @@ $routes->get('signin/', 'Auth::signin');
 $routes->get('signup/', 'Auth::signup');
 // goToSignup : signin to signup
 $routes->get('goToSignup/', 'Auth::goToSignup');
+
+// goToSignup : signin to signup
+$routes->get('goToSignIn/', 'Auth::goToSignIn');
 $routes->post('register/', 'Auth::register');
 $routes->post('login/', 'Auth::login');
 
