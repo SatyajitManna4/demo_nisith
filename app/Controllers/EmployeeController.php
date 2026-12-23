@@ -69,17 +69,59 @@ class EmployeeController extends BaseController
 
         // ];
         $rules = [
-            'name'=>'required',
-            'email'=>'required|valid_email|is_unique[employees.email]',
-            'phone'=>'required|min_length[10]',
-            'designation'=>'required',
-            'salary'=>'required|numeric',
-            'access_level'=>'required|in_list[ADMIN,MANAGER,EMPLOYEE]',
-            'status'=>'required|in_list[active,inactive]',
-        ];
-        if(!$this->validate($rules)){
-            return view('submission_form',["error"=>$this->validator]);
+            'name'=>[
+                'rules'  => 'required|alpha|min_length[3]|max_length[50]',
+            'errors' => [
+                'required'    => 'Name is required.',
+                'alpha_space' => 'Name can only contain letters and spaces.',
+            ],],
+            'email'=>[
+                'rules'  => 'required|valid_email|regex_match[/^[a-zA-Z0-9.]+@gmail\.com$/]|is_unique[users.email]',
+            'errors' => [
+                'required'    => 'Email is required.',
+                'regex_match' => 'Email must only contain letters, numbers, or dots, and end with @gmail.com.',
+                'is_unique'   => 'This email is already registered.',
+            ],],
+            'phone'=>[
+                'rules'  =>'required|numeric|min_length[10]|max_length[10]',
+                'errors' =>[
+                    'required'    => 'Email is required.',
+                ],
+            ],
+            'designation'=>[
+                'rules'  => 'required|in_list[tester,developer,lead]',
+                'errors' => [
+                    'required' => 'Please select a designation.',
+                    'in_list'  => 'Invalid designation selected.',
+            ],
+            ],
+            'salary'=>[
+                'rules'  => 'required|numeric|min_length[4]|max_length[10]',
+                'errors' => [
+                    'required' => 'Please enter salary with minimum 4 digit and maximum 10.',
+                    
+            ],
 
+            ],
+            'access_level'=>[
+                'rules'  => 'required|in_list[ADMIN,MANAGER,EMPLOYEE]',
+                'errors' => [
+                    'required' => 'Please select a role.',
+                    'in_list'  => 'Invalid role selected.',
+            ],],
+            'status'=>[
+                'rules'  => 'required|in_list[active,inactive]',
+                'errors' => [
+                    'required' => 'Please select a status.',
+                    'in_list'  => 'Invalid status selected.',
+            ],
+
+            ],
+        ];
+        if (!$this->validate($rules)) {
+            return view('submission_form', [
+                'validation' => $this->validator
+            ]);
         }
         $data=[
             'name'=>$this->request->getPost('name'),
@@ -93,7 +135,8 @@ class EmployeeController extends BaseController
         ];
         
         $employeeModel->insert($data);
-        return "data submitted !";
+        return redirect()->to('/')->with('success','new employee added successfully !');
+        // return "data submitted !";
     }
 
     public function delete($id){
@@ -113,8 +156,8 @@ class EmployeeController extends BaseController
                             ->with('error','no employee found');
         }
         $employeeModel->delete($id);
-        return "employee data deleted successfully!";
-        return redirect()->to(site_url('home'))->with('success','employee data deleted successfully!');
+        // return "employee data deleted successfully!";
+        return redirect()->to(site_url('/'))->with('success','employee data deleted successfully!');
     }
     
 public function edit($id){
@@ -139,13 +182,54 @@ public function edit($id){
     if ($this->request->getMethod() === 'POST') {
 
         $rules = [
-            'name'         => 'required',
-            'email'        => "required|valid_email|is_unique[employees.email,id,{$id}]",
-            'phone'        => 'required|min_length[10]',
-            'designation'  => 'required',
-            'salary'       => 'required|numeric',
-            'access_level' => 'required|in_list[ADMIN,MANAGER,EMPLOYEE]',
-            'status'       => 'required|in_list[active,inactive]',
+            'name'=>[
+                'rules'  => 'required|alpha_space|min_length[3]|max_length[50]',
+            'errors' => [
+                'required'    => 'Name is required.',
+                'alpha_space' => 'Name can only contain letters and spaces.',
+            ],],
+            'email'=>[
+                'rules'  => 'required|valid_email|regex_match[/^[a-zA-Z0-9.]+@gmail\.com$/]|is_unique[users.email,id,{$id}]',
+            'errors' => [
+                'required'    => 'Email is required.',
+                'regex_match' => 'Email must only contain letters, numbers, or dots, and end with @gmail.com.',
+                'is_unique'   => 'This email is already registered.',
+            ],],
+            'phone'=>[
+                'rules'  =>'required|numeric|min_length[10]|max_length[10]',
+                'errors' =>[
+                    'required'    => 'Email is required.',
+                ],
+            ],
+            'designation'=>[
+                'rules'  => 'required|in_list[tester,developer,lead]',
+                'errors' => [
+                    'required' => 'Please select a role.',
+                    'in_list'  => 'Invalid role selected.',
+            ],
+            ],
+            'salary'=>[
+                'rules'  => 'required|numeric',
+                'errors' => [
+                    'required' => 'Please enter salary.',
+                    
+            ],
+
+            ],
+            'access_level'=>[
+                'rules'  => 'required|in_list[ADMIN,MANAGER,EMPLOYEE]',
+                'errors' => [
+                    'required' => 'Please select a role.',
+                    'in_list'  => 'Invalid role selected.',
+            ],],
+            'status'=>[
+                'rules'  => 'required|in_list[active,inactive]',
+                'errors' => [
+                    'required' => 'Please select a status.',
+                    'in_list'  => 'Invalid status selected.',
+            ],
+
+            ],
         ];
 
         if (!$this->validate($rules)) {
